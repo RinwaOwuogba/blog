@@ -1,0 +1,150 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const BOOKING_URL = 'https://calendar.app.google/FMeMgVzKAgcJGYBa6';
+const EMBED_URL =
+	'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2nY4k2s3xh_FHp2XomnMC32sN4xiSW12ujovWhwTJIiJxXfMIi3SMK5h7KHeGj7-2BaPOz-zVD?gv=true';
+// Web3Forms access key: public by design, it only lets this form send to the inbox set up on Web3Forms.
+const WEB3FORMS_KEY = 'b8b74b78-d4f4-4e9f-8cf2-c2693ded57c4';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Contact | ${SITE_TITLE}`}
+			description="Book a time to chat with Bolarinwa, or send a message."
+		/>
+		<style>
+			.booking {
+				width: 100%;
+				height: 720px;
+				border: 0;
+				border-radius: 12px;
+				box-shadow: var(--box-shadow);
+			}
+			@media (max-width: 720px) {
+				.booking {
+					height: 1150px;
+				}
+			}
+			.message-form {
+				display: flex;
+				flex-direction: column;
+				gap: 1em;
+				max-width: 560px;
+			}
+			.message-form label {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				font-weight: 700;
+			}
+			#message {
+				margin-top: 2.5em;
+			}
+			.message-form input,
+			.message-form textarea {
+				box-sizing: border-box;
+				width: 100%;
+				font: inherit;
+				font-weight: 400;
+				padding: 0.6em 0.75em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 8px;
+				background: white;
+				color: rgb(var(--black));
+			}
+			.message-form textarea {
+				min-height: 9em;
+				resize: vertical;
+			}
+			.message-form button {
+				align-self: flex-start;
+				font: inherit;
+				font-weight: 700;
+				padding: 0.6em 1.4em;
+				border: 0;
+				border-radius: 8px;
+				background: var(--accent);
+				color: white;
+				cursor: pointer;
+			}
+			.message-form button:disabled {
+				opacity: 0.6;
+				cursor: wait;
+			}
+			.hp {
+				display: none;
+			}
+			.form-status:empty {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Contact</h1>
+			<p>
+				Want to chat? Pick a time below, or <a href="#message">send me a message</a>. If the calendar
+				doesn't load, you can <a href={BOOKING_URL} target="_blank" rel="noopener">book here instead</a
+				>.
+			</p>
+			<iframe class="booking" src={EMBED_URL} title="Book a time with Bolarinwa" loading="lazy"
+			></iframe>
+
+			<h2 id="message">Send a message</h2>
+			<form class="message-form" action="https://api.web3forms.com/submit" method="POST">
+				<input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+				<input type="hidden" name="subject" value="New message from bolarinwa.me" />
+				<input type="hidden" name="from_name" value="bolarinwa.me contact form" />
+				<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+				<label>
+					Name
+					<input type="text" name="name" autocomplete="name" required />
+				</label>
+				<label>
+					Email
+					<input type="email" name="email" autocomplete="email" required />
+				</label>
+				<label>
+					Message
+					<textarea name="message" required></textarea>
+				</label>
+				<button type="submit">Send</button>
+				<p class="form-status" role="status" aria-live="polite"></p>
+			</form>
+		</main>
+		<Footer />
+		<script>
+			const form = document.querySelector<HTMLFormElement>('.message-form');
+			const status = form?.querySelector<HTMLElement>('.form-status');
+			const button = form?.querySelector<HTMLButtonElement>('button');
+			form?.addEventListener('submit', async (event) => {
+				event.preventDefault();
+				if (!status || !button) return;
+				button.disabled = true;
+				status.textContent = 'Sending…';
+				try {
+					const response = await fetch(form.action, {
+						method: 'POST',
+						headers: { Accept: 'application/json' },
+						body: new FormData(form),
+					});
+					const result = await response.json();
+					if (!result.success) throw new Error(result.message);
+					form.reset();
+					status.textContent = "Thanks, your message is on its way. I'll get back to you soon.";
+				} catch {
+					status.textContent = "Sorry, that didn't send. Please try again in a moment.";
+				} finally {
+					button.disabled = false;
+				}
+			});
+		</script>
+	</body>
+</html>

@@ -10,6 +10,7 @@ import HeaderLink from './HeaderLink.astro';
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href="/contact">Contact</HeaderLink>
 		</div>
 		<div class="social-links">
 			<a href="https://github.com/RinwaOwuogba" target="_blank">
@@ -72,6 +73,13 @@ import HeaderLink from './HeaderLink.astro';
 	@media (max-width: 720px) {
 		.social-links {
 			display: none;
+		}
+		nav a {
+			padding: 1em 0.25em;
+		}
+		.internal-links {
+			white-space: nowrap;
+			font-size: 0.9em;
 		}
 	}
 </style>
