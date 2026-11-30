@@ -139,3 +139,20 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+.phone-clip {
+	margin: 2em 0;
+}
+.phone-clip video {
+	display: block;
+	width: 100%;
+	max-width: 360px;
+	margin: 0 auto;
+	border-radius: 18px;
+	box-shadow: var(--box-shadow);
+}
+.phone-clip figcaption {
+	text-align: center;
+	font-size: 0.8em;
+	color: rgb(var(--gray));
+	margin-top: 0.5em;
+}

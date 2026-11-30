@@ -35,6 +35,9 @@ Once the agent was reliable in the test environment, I had to connect it to the 
 
 Eventually, I connected everything. It's working now, in closed beta, test payments only. Fun experiment. On to the next.
 
----
+<figure class="phone-clip">
+	<video src="/media/chow45-order.mp4" poster="/media/chow45-order.jpg" autoplay muted loop playsinline aria-label="Screen recording: ordering party jollof from Chow45's agent on WhatsApp, ending with 'Payment received. Your order is confirmed and the team is preparing it.'"></video>
+	<figcaption>Ordering from Chow45's agent on WhatsApp (sped up)</figcaption>
+</figure>
 
 By the way, if this interests you, it's the kind of thing we build at [Matik](https://matikhq.com) for businesses.
