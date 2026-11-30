@@ -7,6 +7,8 @@ heroImage: '../../assets/teaching-ai-to-sell-food.png'
 
 How do you get better at AI? Experiment.
 
+*[Demo at the end ↓](#demo)*
+
 Being a software engineer, I thought: "What would it take to build an AI agent for ordering food via WhatsApp?" In Lagos, WhatsApp is a standard channel for ordering food: you message the restaurant, they send the menu, you send a transfer, someone confirms it. So I reached out to my friend and built an AI solution around his business, Chow45.
 
 Then I got to work.
@@ -35,7 +37,7 @@ Once the agent was reliable in the test environment, I had to connect it to the 
 
 Eventually, I connected everything. It's working now, in closed beta, test payments only. Fun experiment. On to the next.
 
-<figure class="phone-clip">
+<figure class="phone-clip" id="demo">
 	<video src="/media/chow45-order.mp4" poster="/media/chow45-order.jpg" autoplay muted loop playsinline aria-label="Screen recording: ordering party jollof from Chow45's agent on WhatsApp, ending with 'Payment received. Your order is confirmed and the team is preparing it.'"></video>
 	<figcaption>Ordering from Chow45's agent on WhatsApp (sped up)</figcaption>
 </figure>
